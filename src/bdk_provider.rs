@@ -89,8 +89,11 @@ impl<D> WalletProvider for PersistedWallet<D> {
         }
 
         let mut tx_builder = self.build_tx();
+        // BDK doesn't know which UTXOs hold RGB state: letting it add inputs to the given
+        // ones would burn the RGB state of the added ones
         tx_builder
             .ordering(TxOrdering::Untouched)
+            .manually_selected_only()
             .add_data(&[0; 32]);
 
         for outpoint in prev_outpoints {
