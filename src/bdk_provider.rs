@@ -145,3 +145,64 @@ impl<D> WalletProvider for PersistedWallet<D> {
         Ok((psbt, meta))
     }
 }
+
+#[cfg(test)]
+mod test {
+    use bdk_wallet::bitcoin::Network;
+    use bdk_wallet::test_utils::{get_test_wpkh_and_change_desc, receive_output, ReceiveTo};
+    use bdk_wallet::{ChangeSet, Wallet, WalletPersister};
+    use rgbstd::invoice::{RgbInvoiceBuilder, XChainNet};
+    use rgbstd::SecretSeal;
+    use strict_types::StrictDumb;
+
+    use super::*;
+    use crate::TransferParams;
+
+    struct NoPersister;
+
+    impl WalletPersister for NoPersister {
+        type Error = Infallible;
+
+        fn initialize(_: &mut Self) -> Result<ChangeSet, Infallible> { Ok(ChangeSet::default()) }
+
+        fn persist(_: &mut Self, _: &ChangeSet) -> Result<(), Infallible> { Ok(()) }
+    }
+
+    #[test]
+    fn create_psbt_spends_only_given_outpoints() {
+        let (descriptor, change_descriptor) = get_test_wpkh_and_change_desc();
+        let mut wallet = Wallet::create(descriptor, change_descriptor)
+            .network(Network::Regtest)
+            .create_wallet(&mut NoPersister)
+            .unwrap();
+        // the UTXO with the RGB state to spend can't pay the fee by itself, while another UTXO
+        // of the wallet (which may hold other RGB assets) could
+        let rgb_outpoint =
+            receive_output(&mut wallet, Amount::from_sat(1000), ReceiveTo::Mempool(0));
+        receive_output(&mut wallet, Amount::from_sat(100_000), ReceiveTo::Mempool(0));
+        let invoice = RgbInvoiceBuilder::new(XChainNet::BitcoinRegtest(Beneficiary::BlindedSeal(
+            SecretSeal::strict_dumb(),
+        )))
+        .finish();
+
+        let res = wallet.create_psbt(
+            &invoice,
+            CloseMethod::OpretFirst,
+            [rgb_outpoint],
+            TransferParams::with(2000, 0),
+        );
+
+        match res {
+            Ok((psbt, _)) => {
+                let inputs = psbt
+                    .unsigned_tx
+                    .input
+                    .iter()
+                    .map(|input| input.previous_output)
+                    .collect::<Vec<_>>();
+                panic!("PSBT spends outpoints which were not given: {inputs:?}");
+            }
+            Err(err) => assert!(err.to_string().contains("Insufficient funds"), "{err}"),
+        }
+    }
+}
