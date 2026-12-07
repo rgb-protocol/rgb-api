@@ -117,7 +117,7 @@ bdk = [
     "bdk_wallet",
 ]
 fs = [
-    "bp-wallet/fs",
+    "bp-wallet?/fs",
     "rgb-ops/fs",
     "serde",
 ]
