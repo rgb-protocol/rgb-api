@@ -1950,14 +1950,17 @@ checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 [[package]]
 name = "rgb-aluvm"
 version = "0.11.2-rc.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b78fedbfaec4a68039a203ec33e8833be53a74c29d57f859bec1733ba50469d"
+source = "git+https://github.com/rgb-protocol/rgb-aluvm?rev=819cce4#819cce4f2c72addb420fb00e721be4fe9171ff8d"
 dependencies = [
  "amplify",
- "baid64",
+ "amplify_apfloat",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "blake3",
  "half",
  "rgb-ascii-armor",
+ "rgb-baid64",
  "rgb-strict-encoding",
  "rgb-strict-types",
  "ripemd 0.2.0",
@@ -1971,13 +1974,13 @@ name = "rgb-api"
 version = "0.11.2-rc.2"
 dependencies = [
  "amplify",
- "baid64",
  "bdk_wallet",
  "bp-wallet",
  "chrono",
  "getrandom 0.3.4",
  "indexmap 2.14.2",
  "rand 0.9.5",
+ "rgb-baid64",
  "rgb-ops",
  "rgb-psbt-utils",
  "rgb-strict-types",
@@ -1990,13 +1993,30 @@ dependencies = [
 [[package]]
 name = "rgb-ascii-armor"
 version = "1.0.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14d91be12a8f72d4b0b0afc4be8ed837649c58229a35ee43fb608c30ade63acd"
+source = "git+https://github.com/rgb-protocol/rgb-ascii-armor?rev=5f20e65#5f20e65d5672bfca8f694eca048ef2c604297f43"
 dependencies = [
  "amplify",
- "baid64",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "base85",
+ "rgb-baid64",
  "rgb-strict-encoding",
+ "sha2 0.11.0",
+]
+
+[[package]]
+name = "rgb-baid64"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6429b58763ff01d97fbb32c8ded7e770bdd82e11fbc3b7c8d0e139ed5d91643b"
+dependencies = [
+ "amplify",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
+ "base64 0.22.1",
+ "mnemonic",
  "sha2 0.11.0",
 ]
 
@@ -2006,12 +2026,12 @@ version = "0.11.2-rc.2"
 dependencies = [
  "amplify",
  "assert_cmd",
- "baid64",
  "bp-wallet",
  "clap",
  "log",
  "predicates",
  "rgb-api",
+ "rgb-baid64",
  "rgb-ops",
  "rgb-psbt-utils",
  "rgb-strict-types",
@@ -2023,11 +2043,12 @@ dependencies = [
 [[package]]
 name = "rgb-consensus"
 version = "0.11.2-rc.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "450f12427716cce58e2b5ecf2b32a5551d9d90d5a670504ae79cd42ce15a26de"
+source = "git+https://github.com/rgb-protocol/rgb-consensus?rev=0cbb85cd#0cbb85cdda827a40adcc94a6800f7418e1b40f56"
 dependencies = [
  "amplify",
- "baid64",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "base85",
  "bitcoin",
  "chrono",
@@ -2038,6 +2059,7 @@ dependencies = [
  "rand 0.9.5",
  "rgb-aluvm",
  "rgb-ascii-armor",
+ "rgb-baid64",
  "rgb-strict-encoding",
  "rgb-strict-types",
  "ripemd 0.2.0",
@@ -2050,15 +2072,17 @@ dependencies = [
 [[package]]
 name = "rgb-invoicing"
 version = "0.11.2-rc.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "536cdbcb88a9503b6810799714f5fa9195c56476b41e9480af8173d11c9f7b33"
+source = "git+https://github.com/rgb-protocol/rgb-ops?rev=9bb336f#9bb336f31af39943fa6ec567e8f864f34e3f43be"
 dependencies = [
  "amplify",
- "baid64",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "fast32",
  "fluent-uri",
  "indexmap 2.14.2",
  "percent-encoding",
+ "rgb-baid64",
  "rgb-consensus",
  "rgb-strict-encoding",
  "rgb-strict-types",
@@ -2068,11 +2092,12 @@ dependencies = [
 [[package]]
 name = "rgb-ops"
 version = "0.11.2-rc.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33b258717fe6ae3d008f04996d162b10f12e14e287adbbe0bc44dd6d8da20d57"
+source = "git+https://github.com/rgb-protocol/rgb-ops?rev=9bb336f#9bb336f31af39943fa6ec567e8f864f34e3f43be"
 dependencies = [
  "amplify",
- "baid64",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "bitcoincore-rpc",
  "chrono",
  "electrum-client",
@@ -2080,6 +2105,7 @@ dependencies = [
  "getrandom 0.3.4",
  "rgb-aluvm",
  "rgb-ascii-armor",
+ "rgb-baid64",
  "rgb-consensus",
  "rgb-invoicing",
  "rgb-strict-encoding",
@@ -2135,13 +2161,15 @@ dependencies = [
 [[package]]
 name = "rgb-strict-types"
 version = "1.0.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8bac2b3084d65f5c6c5595b4554c2b0156f8d7b71bbabed86b1069f6d2800e49"
+source = "git+https://github.com/rgb-protocol/rgb-strict-types?rev=d717301#d717301bced5ac8c13a0414551151845f4ddd477"
 dependencies = [
  "amplify",
- "baid64",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "indexmap 2.14.2",
  "rgb-ascii-armor",
+ "rgb-baid64",
  "rgb-strict-encoding",
  "serde",
  "serde_json",

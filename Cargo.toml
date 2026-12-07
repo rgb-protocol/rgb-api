@@ -23,7 +23,7 @@ license = "Apache-2.0"
 
 [workspace.dependencies]
 amplify = "=4.8.1"
-baid64 = "=0.4.1"
+baid64 = { package = "rgb-baid64", version = "1.0.0" }
 rgb-strict-encoding = "1.0.6"
 rgb-strict-types = "1.0.6"
 bp-wallet = { version = "0.11.1-alpha.2" }
@@ -145,3 +145,9 @@ features = ["all"]
 
 [patch.crates-io]
 rgb-strict-encoding = { git = "https://github.com/rgb-protocol/rgb-strict-encoding", rev = "cee846c" }
+rgb-ascii-armor = { git = "https://github.com/rgb-protocol/rgb-ascii-armor", rev = "5f20e65" }
+rgb-strict-types = { git = "https://github.com/rgb-protocol/rgb-strict-types", rev = "d717301" }
+rgb-aluvm = { git = "https://github.com/rgb-protocol/rgb-aluvm", rev = "819cce4" }
+rgb-consensus = { git = "https://github.com/rgb-protocol/rgb-consensus", rev = "0cbb85cd" }
+rgb-ops = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "9bb336f" }
+rgb-invoicing = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "9bb336f" }
