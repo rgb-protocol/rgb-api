@@ -1974,6 +1974,9 @@ name = "rgb-api"
 version = "0.11.2-rc.2"
 dependencies = [
  "amplify",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "bdk_wallet",
  "bp-wallet",
  "chrono",
@@ -2025,6 +2028,9 @@ name = "rgb-cmd"
 version = "0.11.2-rc.2"
 dependencies = [
  "amplify",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "assert_cmd",
  "bp-wallet",
  "clap",
@@ -2121,6 +2127,9 @@ name = "rgb-psbt-utils"
 version = "0.11.2-rc.2"
 dependencies = [
  "amplify",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "bp-std",
  "getrandom 0.3.4",
  "rand 0.9.5",

@@ -18,6 +18,10 @@ crate-type = ["cdylib", "rlib"] # We need this for WASM
 
 [dependencies]
 amplify = { workspace = true }
+# not used directly: pin amplify dependencies to avoid unreviewed updates
+amplify_derive = { workspace = true }
+amplify_num = { workspace = true }
+amplify_syn = { workspace = true }
 bp-std = { version = "0.11.1-alpha.2", optional = true }
 rgb-strict-encoding = { workspace = true }
 rgb-ops = { workspace = true }

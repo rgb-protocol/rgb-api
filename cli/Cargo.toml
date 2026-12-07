@@ -17,6 +17,10 @@ path = "src/main.rs"
 
 [dependencies]
 amplify = { workspace = true }
+# not used directly: pin amplify dependencies to avoid unreviewed updates
+amplify_derive = { workspace = true }
+amplify_num = { workspace = true }
+amplify_syn = { workspace = true }
 baid64 = { workspace = true }
 rgb-strict-types = { workspace = true, features = [
     "serde",
