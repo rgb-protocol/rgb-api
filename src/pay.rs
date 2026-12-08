@@ -109,10 +109,10 @@ fn validate_contract_and_invoice<S: RgbStore>(
         .contract_data(contract_id)
         .map_err(|e| e.to_string())?;
 
-    if let Some(invoice_schema) = invoice.schema {
-        if invoice_schema != contract.rules.schema_id() {
-            return Err(CompositionError::InvalidSchema);
-        }
+    if let Some(invoice_schema) = invoice.schema
+        && invoice_schema != contract.rules.schema_id()
+    {
+        return Err(CompositionError::InvalidSchema);
     }
 
     let contract_genesis = stock
@@ -129,10 +129,10 @@ fn validate_contract_and_invoice<S: RgbStore>(
         ));
     }
 
-    if let Some(expiry) = invoice.expiry {
-        if expiry < Timestamp::now().as_second() {
-            return Err(CompositionError::InvoiceExpired);
-        }
+    if let Some(expiry) = invoice.expiry
+        && expiry < Timestamp::now().as_second()
+    {
+        return Err(CompositionError::InvoiceExpired);
     }
 
     let Some(ref assignment_state) = invoice.assignment_state else {

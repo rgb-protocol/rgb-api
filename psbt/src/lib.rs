@@ -463,7 +463,7 @@ impl OpoutAndOpids {
         let u16_size = std::mem::size_of::<u16>();
         let item_size = opid_size + assignment_type_size + u16_size + opid_size;
         let bytes_len = bytes.len();
-        if bytes_len % item_size != 0 {
+        if !bytes_len.is_multiple_of(item_size) {
             return Err(RgbPsbtError::InvalidOpoutAndOpidsData(format!(
                 "Input data length {bytes_len} is not a multiple of {item_size}"
             )));
@@ -927,10 +927,10 @@ pub trait RgbPsbtExt<P: RgbPropKeyExt, O: RgbOutExt<P>> {
         let Some(m) = self.proprietary_get(&P::rgb_close_method()) else {
             return Ok(None);
         };
-        if m.len() == 1 {
-            if let Ok(method) = CloseMethod::try_from(m[0]) {
-                return Ok(Some(method));
-            }
+        if m.len() == 1
+            && let Ok(method) = CloseMethod::try_from(m[0])
+        {
+            return Ok(Some(method));
         }
         Err(RgbPsbtError::InvalidCloseMethod)
     }
@@ -1022,10 +1022,10 @@ pub trait RgbPsbtExt<P: RgbPropKeyExt, O: RgbOutExt<P>> {
             let opid = transition.id();
 
             // decode each transition already present once
-            if let hash_map::Entry::Vacant(entry) = known_transitions.entry(opid) {
-                if let Some(prev_transition) = self.rgb_transition(opid)? {
-                    entry.insert(prev_transition);
-                }
+            if let hash_map::Entry::Vacant(entry) = known_transitions.entry(opid)
+                && let Some(prev_transition) = self.rgb_transition(opid)?
+            {
+                entry.insert(prev_transition);
             }
             let prev_transition = known_transitions.get(&opid);
             if let Some(prev_transition) = prev_transition {
