@@ -23,7 +23,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::convert::Infallible;
 
 use amplify::confinement::{Confined, U24};
-use chrono::Utc;
+use jiff::Timestamp;
 use psrgbt::{RgbOutExt, RgbPropKeyExt, RgbPsbtExt, TapretKeyError, Terminal};
 use rgbstd::containers::{Batch, BuilderSeal, Transfer};
 use rgbstd::contract::{AllocatedState, AssignmentsFilter, BuilderError};
@@ -130,7 +130,7 @@ fn validate_contract_and_invoice<S: RgbStore>(
     }
 
     if let Some(expiry) = invoice.expiry {
-        if expiry < Utc::now().timestamp() {
+        if expiry < Timestamp::now().as_second() {
             return Err(CompositionError::InvoiceExpired);
         }
     }
