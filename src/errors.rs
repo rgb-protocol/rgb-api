@@ -99,7 +99,7 @@ pub enum WalletError {
 
     #[cfg(feature = "cli")]
     #[from]
-    Yaml(serde_yaml::Error),
+    Json(serde_json::Error),
 
     #[from]
     Custom(String),

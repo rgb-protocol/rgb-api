@@ -50,7 +50,7 @@ clap = { version = "4.6.1", features = [
     "env",
 ] }
 serde_crate = { workspace = true }
-serde_yaml = { workspace = true }
+serde_json = { workspace = true }
 
 [dev-dependencies]
 assert_cmd = "2.1"

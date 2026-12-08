@@ -143,7 +143,7 @@ pub enum Command {
         /// Issuer identity string
         issuer: Identity,
 
-        /// File containing contract genesis description in YAML format
+        /// File containing contract genesis description in JSON format
         contract_path: PathBuf,
     },
 
@@ -256,14 +256,14 @@ pub enum Command {
         dir: bool,
     },
 
-    /// Reconstructs consignment from a YAML file
+    /// Reconstructs consignment from a JSON file
     #[display("reconstruct")]
     #[clap(hide = true)]
     Reconstruct {
         #[clap(long)]
         contract: bool,
 
-        /// RGB file with the consignment YAML data
+        /// RGB file with the consignment JSON data
         src: PathBuf,
 
         /// Path for the resulting consignment file. If not given, prints the
@@ -580,11 +580,9 @@ impl Exec for RgbArgs {
 
                 let file = fs::File::open(contract_path)?;
 
-                let code = serde_yaml::from_reader::<_, serde_yaml::Value>(file)?;
+                let code = serde_json::from_reader::<_, serde_json::Value>(file)?;
 
-                let code = code
-                    .as_mapping()
-                    .expect("invalid YAML root-level structure");
+                let code = code.as_object().expect("invalid JSON root-level structure");
 
                 let schema_id_str = code
                     .get("schema")
@@ -600,12 +598,9 @@ impl Exec for RgbArgs {
                 let types = builder.type_system().clone();
                 if let Some(globals) = code.get("globals") {
                     for (name, val) in globals
-                        .as_mapping()
-                        .expect("invalid YAML: globals must be an mapping")
+                        .as_object()
+                        .expect("invalid JSON: globals must be an object")
                     {
-                        let name = name
-                            .as_str()
-                            .expect("invalid YAML: global name must be a string");
                         // Workaround for borrow checker:
                         let name = FieldName::try_from(name.to_owned()).expect("invalid type name");
                         let (type_id, global_details) = schema.global(name);
@@ -627,18 +622,15 @@ impl Exec for RgbArgs {
 
                 if let Some(assignments) = code.get("assignments") {
                     for (name, val) in assignments
-                        .as_mapping()
-                        .expect("invalid YAML: assignments must be an mapping")
+                        .as_object()
+                        .expect("invalid JSON: assignments must be an object")
                     {
-                        let name = name
-                            .as_str()
-                            .expect("invalid YAML: assignments name must be a string");
                         // Workaround for borrow checker:
                         let name = FieldName::try_from(name.to_owned()).expect("invalid type name");
                         let (type_id, assignment_details) = schema.assignment(name);
                         let state_schema = assignment_details.owned_state_schema;
 
-                        let assign = val.as_mapping().expect("an assignment must be a mapping");
+                        let assign = val.as_object().expect("an assignment must be an object");
                         let seal = assign
                             .get("seal")
                             .expect("assignment doesn't provide seal information")
@@ -876,7 +868,8 @@ impl Exec for RgbArgs {
                     UniversalFile::Contract(contract) if *dir => Some(contract),
                     UniversalFile::Transfer(transfer) if *dir => Some(transfer.into_contract()),
                     content => {
-                        let s = serde_yaml::to_string(&content).expect("unable to present as YAML");
+                        let s = serde_json::to_string_pretty(&content)
+                            .expect("unable to present as JSON");
                         match path {
                             None => println!("{s}"),
                             Some(path) => fs::write(path, s)?,
@@ -888,14 +881,17 @@ impl Exec for RgbArgs {
                     // Consignments no longer embed schema/types/scripts; those
                     // are distributed out-of-band via schema definitions.
                     let mut map = map![
-                        s!("genesis.yaml") => serde_yaml::to_string(&consignment.genesis)?,
-                        s!("bundles.yaml") => serde_yaml::to_string(&consignment.bundles)?,
+                        s!("genesis.json") => serde_json::to_string_pretty(&consignment.genesis)?,
+                        s!("bundles.json") => serde_json::to_string_pretty(&consignment.bundles)?,
                     ];
                     let contract = ConsignmentInspection {
                         version: consignment.version,
                         transfer: consignment.transfer,
                     };
-                    map.insert(s!("consignment-meta.yaml"), serde_yaml::to_string(&contract)?);
+                    map.insert(
+                        s!("consignment-meta.json"),
+                        serde_json::to_string_pretty(&contract)?,
+                    );
                     let path = path.as_ref().expect("required by clap");
                     fs::create_dir_all(path)?;
                     for (file, value) in map {
@@ -909,7 +905,7 @@ impl Exec for RgbArgs {
                 dst,
             } => {
                 let file = File::open(src)?;
-                let transfer = serde_yaml::from_reader::<_, UncheckedTransfer>(&file)?
+                let transfer = serde_json::from_reader::<_, UncheckedTransfer>(&file)?
                     .into_checked()
                     .map_err(|err| err.to_string())?;
                 match dst {
@@ -925,7 +921,7 @@ impl Exec for RgbArgs {
                 dst,
             } => {
                 let file = File::open(src)?;
-                let contract = serde_yaml::from_reader::<_, UncheckedContract>(&file)?
+                let contract = serde_json::from_reader::<_, UncheckedContract>(&file)?
                     .into_checked()
                     .map_err(|err| err.to_string())?;
                 match dst {

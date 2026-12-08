@@ -2025,7 +2025,7 @@ dependencies = [
  "rgb-psbt-utils",
  "rgb-strict-types",
  "serde",
- "serde_yaml",
+ "serde_json",
  "wasm-bindgen",
  "wasm-bindgen-test",
 ]
@@ -2079,7 +2079,7 @@ dependencies = [
  "rgb-psbt-utils",
  "rgb-strict-types",
  "serde",
- "serde_yaml",
+ "serde_json",
  "tempfile",
 ]
 
