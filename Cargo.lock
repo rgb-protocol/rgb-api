@@ -1997,7 +1997,7 @@ dependencies = [
 
 [[package]]
 name = "rgb-api"
-version = "0.11.2-rc.2"
+version = "0.11.2-rc.3"
 dependencies = [
  "amplify",
  "amplify_derive",
@@ -2052,7 +2052,7 @@ dependencies = [
 
 [[package]]
 name = "rgb-cmd"
-version = "0.11.2-rc.2"
+version = "0.11.2-rc.3"
 dependencies = [
  "amplify",
  "amplify_derive",
@@ -2154,7 +2154,7 @@ dependencies = [
 
 [[package]]
 name = "rgb-psbt-utils"
-version = "0.11.2-rc.2"
+version = "0.11.2-rc.3"
 dependencies = [
  "amplify",
  "amplify_derive",

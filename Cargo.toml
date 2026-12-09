@@ -11,7 +11,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "0.11.2-rc.2"
+version = "0.11.2-rc.3"
 keywords = ["bitcoin", "lightning", "rgb", "smart-contracts", "lnp-bp"]
 categories = ["cryptography::cryptocurrencies"]
 authors = ["Zoe Faltibà <zoefaltiba@gmail.com>"]
@@ -31,7 +31,7 @@ rgb-strict-encoding = "1.0.7"
 rgb-strict-types = "1.0.7"
 bp-wallet = { version = "0.11.1-alpha.2" }
 rgb-ops = { version = "=0.11.2-rc.3" }
-rgb-psbt-utils = { version = "=0.11.2-rc.2", path = "psbt" }
+rgb-psbt-utils = { version = "=0.11.2-rc.3", path = "psbt" }
 indexmap = "2.14.0"
 jiff = { version = "1.1.0", default-features = false, features = [
     "std",
