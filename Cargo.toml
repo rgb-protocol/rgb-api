@@ -26,11 +26,11 @@ amplify = "=4.8.1"
 amplify_derive = "=4.0.1"
 amplify_num = "=0.5.4"
 amplify_syn = "=2.0.1"
-baid64 = { package = "rgb-baid64", version = "1.0.0" }
-rgb-strict-encoding = "1.0.6"
-rgb-strict-types = "1.0.6"
+baid64 = { package = "rgb-baid64", version = "1.0.1" }
+rgb-strict-encoding = "1.0.7"
+rgb-strict-types = "1.0.7"
 bp-wallet = { version = "0.11.1-alpha.2" }
-rgb-ops = { version = "=0.11.2-rc.2" }
+rgb-ops = { version = "=0.11.2-rc.3" }
 rgb-psbt-utils = { version = "=0.11.2-rc.2", path = "psbt" }
 indexmap = "2.14.0"
 jiff = { version = "1.1.0", default-features = false, features = [
@@ -154,13 +154,3 @@ sqlite = [
 
 [package.metadata.docs.rs]
 features = ["all"]
-
-[patch.crates-io]
-rgb-strict-encoding = { git = "https://github.com/rgb-protocol/rgb-strict-encoding", rev = "2f490f0" }
-rgb-ascii-armor = { git = "https://github.com/rgb-protocol/rgb-ascii-armor", rev = "871a672" }
-rgb-strict-types = { git = "https://github.com/rgb-protocol/rgb-strict-types", rev = "29e0583" }
-rgb-aluvm = { git = "https://github.com/rgb-protocol/rgb-aluvm", rev = "4bdc08c" }
-rgb-consensus = { git = "https://github.com/rgb-protocol/rgb-consensus", rev = "b3ed1166" }
-rgb-ops = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "3a2a15b" }
-rgb-invoicing = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "3a2a15b" }
-rgb-baid64 = { git = "https://github.com/rgb-protocol/rgb-baid64", rev = "b048d48" }
